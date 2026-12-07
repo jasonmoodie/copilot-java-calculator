@@ -1,0 +1,17 @@
+# Workshop secret registry (never commit)
+resourceinfo.txt
+
+# Learner practice workspace created during the workshop (/app)
+/app/
+
+# Java & Python compiled caches and temporary build outputs
+*.class
+__pycache__/
+*.pyc
+sampleapp/out/
+workshop/**/out/
+workshop/**/node_modules/
+workshop/**/playwright-report/
+workshop/**/test-results/
+workshop/**/deck/temp_*/
+workshop/**/video/build/

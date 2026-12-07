@@ -1,0 +1,14 @@
+{
+  "name": "vintage-calculator-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright UI and calculation accuracy E2E suite for the Vintage Solar Scientific Calculator",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

@@ -1,0 +1,419 @@
+1
+00:00:00,000 --> 00:00:02,115
+Welcome to GitHub Copilot Fundamentals.
+
+2
+00:00:02,155 --> 00:00:08,581
+Today you will learn how to partner with GitHub Copilot in Visual Studio Code to
+
+3
+00:00:08,621 --> 00:00:15,047
+configure Agent mode, select the Copilot harness and Copilot Fusion model routing, govern your repository
+
+4
+00:00:15,087 --> 00:00:21,513
+with custom instructions, build a vintage seventies, eighties, and nineties solar scientific calculator in Java
+
+5
+00:00:21,553 --> 00:00:27,979
+with zero external dependencies, and verify every calculation using unit tests, Integrated Browser Control, and
+
+6
+00:00:28,019 --> 00:00:28,410
+Playwright.
+
+7
+00:00:28,450 --> 00:00:30,399
+Here is our three-hour roadmap.
+
+8
+00:00:30,439 --> 00:00:36,365
+After a five-minute environment check, we spend forty-five minutes building a crystal-clear mental model of
+
+9
+00:00:36,405 --> 00:00:40,740
+how GitHub Copilot works under the hood before touching the labs.
+
+10
+00:00:40,780 --> 00:00:46,705
+Then you will complete three progressive hands-on labs: Lab 1 configures your session and repository
+
+11
+00:00:46,745 --> 00:00:52,671
+instructions in twenty-five minutes; Lab 2 builds your vintage solar calculator inside the slash app
+
+12
+00:00:52,711 --> 00:00:58,637
+folder in forty-five minutes; and after a ten-minute break, Lab 3 builds unit tests and
+
+13
+00:00:58,677 --> 00:01:03,410
+browser UI tests in forty-five minutes, wrapping up right at three hours.
+
+14
+00:01:03,450 --> 00:01:08,673
+Why build a retro solar scientific calculator as your first Agent-mode project?
+
+15
+00:01:08,713 --> 00:01:12,621
+Because every feature is immediately visible and mathematically testable.
+
+16
+00:01:12,661 --> 00:01:19,200
+You get the nostalgic joy of an olive-green LCD and a four-cell photovoltaic strip that
+
+17
+00:01:19,240 --> 00:01:25,779
+actually dims when you cover it with your thumb, paired with real engineering requirements like
+
+18
+00:01:25,819 --> 00:01:29,726
+floating-point precision, degree-radian-gradian trigonometry, and zero external Java dependencies.
+
+19
+00:01:29,766 --> 00:01:36,306
+Throughout the day, slash sampleapp stays untouched as your reference, while you build your own
+
+20
+00:01:36,346 --> 00:01:38,060
+calculator inside slash app.
+
+21
+00:01:38,100 --> 00:01:43,989
+Inside Visual Studio Code Chat, the built-in agent picker gives you three primary ways to
+
+22
+00:01:44,029 --> 00:01:44,384
+work.
+
+23
+00:01:44,424 --> 00:01:50,313
+Ask mode is strictly read-only, making it safe for codebase questions without touching a single
+
+24
+00:01:50,353 --> 00:01:50,709
+file.
+
+25
+00:01:50,749 --> 00:01:55,847
+Plan mode researches a problem and drafts a reviewable blueprint before writing code.
+
+26
+00:01:55,887 --> 00:02:01,776
+Agent mode is our primary engine today: it plans, edits multiple files, runs your compiler
+
+27
+00:02:01,816 --> 00:02:07,310
+and unit tests, reads any error output, and iterates until your verification checks pass.
+
+28
+00:02:07,350 --> 00:02:13,434
+Before sending your very first message in a new chat, check the Session Target control
+
+29
+00:02:13,474 --> 00:02:14,658
+and select Copilot.
+
+30
+00:02:14,698 --> 00:02:20,782
+The harness is the runtime connecting the model to your files, terminal, browser tools, and
+
+31
+00:02:20,822 --> 00:02:21,598
+custom instructions.
+
+32
+00:02:21,638 --> 00:02:24,864
+Avoid the legacy Local harness, which is deprecated.
+
+33
+00:02:24,904 --> 00:02:30,988
+Pair the Copilot harness with Manual permissions: Copilot will ask your permission before executing terminal
+
+34
+00:02:31,028 --> 00:02:36,703
+commands, while saving file edits directly in your workspace so javac can compile them.
+
+35
+00:02:36,743 --> 00:02:42,010
+Always inspect diffs with Keep or Undo, or click Restore Checkpoint to rewind.
+
+36
+00:02:42,050 --> 00:02:45,753
+Next, open the Model Picker and choose Copilot Fusion.
+
+37
+00:02:45,793 --> 00:02:51,992
+Rather than forcing beginners to guess which individual model is best for every step, Copilot
+
+38
+00:02:52,032 --> 00:02:54,904
+Fusion is a generally available multi-model router.
+
+39
+00:02:54,944 --> 00:03:01,143
+On simple turns it uses a fast Single model; on trickier steps it can Cascade
+
+40
+00:03:01,183 --> 00:03:04,886
+to a stronger model or run parallel multi-model Critique.
+
+41
+00:03:04,926 --> 00:03:11,125
+Fusion Standard is available on every Copilot plan, while High and Max are available on
+
+42
+00:03:11,165 --> 00:03:13,621
+Pro Plus, Max, Business, and Enterprise.
+
+43
+00:03:13,661 --> 00:03:19,860
+If your organization restricts Fusion pool models by policy, simply select Auto as your fallback.
+
+44
+00:03:19,900 --> 00:03:25,927
+Instead of pasting architectural rules into every prompt, place them in dot github slash copilot
+
+45
+00:03:25,967 --> 00:03:27,545
+dash instructions dot md.
+
+46
+00:03:27,585 --> 00:03:33,613
+In Lab 1, you will write five core rules: build strictly inside slash app, use
+
+47
+00:03:33,653 --> 00:03:39,680
+zero external Java dependencies, always create and run unit tests before finishing work, tag all
+
+48
+00:03:39,720 --> 00:03:45,748
+AI-generated code as AI Generated in code comments, and proactively include extra retro calculator controls
+
+49
+00:03:45,788 --> 00:03:47,366
+with stable data-testid attributes.
+
+50
+00:03:47,406 --> 00:03:53,433
+You can verify Copilot loaded your file at any time by expanding the References dropdown
+
+51
+00:03:53,473 --> 00:03:55,860
+at the top of its response.
+
+52
+00:03:55,900 --> 00:04:03,078
+When we built and reflected on slash sampleapp, one architectural choice unlocked everything: separating CalculatorEngine
+
+53
+00:04:03,118 --> 00:04:05,002
+dot java from presentation.
+
+54
+00:04:05,042 --> 00:04:12,220
+Because OpenJDK 21 includes a built-in HTTP server in jdk dot httpserver, our Java app
+
+55
+00:04:12,260 --> 00:04:19,437
+can serve a photorealistic retro LCD and solar panel web interface alongside an optional Swing
+
+56
+00:04:19,477 --> 00:04:21,843
+window with zero external jars.
+
+57
+00:04:21,883 --> 00:04:29,061
+That gives us sub-second pure-Java unit tests on the engine AND full DOM visibility for
+
+58
+00:04:29,101 --> 00:04:32,910
+VS Code Browser Control and Playwright UI tests.
+
+59
+00:04:32,950 --> 00:04:35,320
+It is time for Lab 1.
+
+60
+00:04:35,360 --> 00:04:41,344
+Over the next twenty minutes, verify your JDK with sampleapp's test script, configure a fresh
+
+61
+00:04:41,384 --> 00:04:47,369
+Copilot harness session in Agent mode with Copilot Fusion and Manual permissions, and author your
+
+62
+00:04:47,409 --> 00:04:50,984
+dot github slash copilot dash instructions dot md file.
+
+63
+00:04:51,024 --> 00:04:57,008
+Your checkpoint is seeing that instructions file automatically listed inside References on a brand-new chat
+
+64
+00:04:57,048 --> 00:04:57,410
+turn.
+
+65
+00:04:57,450 --> 00:04:59,110
+Let's recap Lab 1.
+
+66
+00:04:59,150 --> 00:05:05,485
+First, we select the Copilot harness before our first message because session target governs instruction
+
+67
+00:05:05,525 --> 00:05:08,885
+loading and tool execution for the entire conversation.
+
+68
+00:05:08,925 --> 00:05:13,135
+Second, Copilot Fusion adapts model power to each turn automatically.
+
+69
+00:05:13,175 --> 00:05:19,510
+And third, custom instructions guide the AI on every turn, while Manual permissions and unit
+
+70
+00:05:19,550 --> 00:05:21,210
+tests verify the result.
+
+71
+00:05:21,250 --> 00:05:26,686
+In Lab 2, you will put Agent mode and Copilot Fusion to work.
+
+72
+00:05:26,726 --> 00:05:33,005
+Use the structured starting prompt in the Lab 2 guide to generate your complete Java
+
+73
+00:05:33,045 --> 00:05:35,954
+21 solar scientific calculator inside slash app.
+
+74
+00:05:35,994 --> 00:05:42,273
+Watch Agent mode create your engine, HTTP server, retro LCD and solar panel UI, and
+
+75
+00:05:42,313 --> 00:05:44,800
+unit tests, approving terminal runs safely.
+
+76
+00:05:44,840 --> 00:05:51,119
+Then send a follow-up prompt to add extra hardware controls like the seventies, eighties, and
+
+77
+00:05:51,159 --> 00:05:54,910
+nineties Era Switcher, piezo key-beep, and thermal history tape.
+
+78
+00:05:54,950 --> 00:05:57,054
+Great job building your calculators!
+
+79
+00:05:57,094 --> 00:06:03,487
+Notice three habits that made Lab 2 smooth: separating CalculatorEngine from the HTTP and Swing
+
+80
+00:06:03,527 --> 00:06:09,920
+views kept everything modular; using Keep, Undo, and Restore Checkpoint kept you in full control
+
+81
+00:06:09,960 --> 00:06:16,352
+of workspace edits; and adding data-testid attributes upfront prepared every button and display indicator for
+
+82
+00:06:16,392 --> 00:06:17,210
+Lab 3.
+
+83
+00:06:17,250 --> 00:06:22,868
+After a ten-minute break, Lab 3 teaches closed-loop verification across three layers.
+
+84
+00:06:22,908 --> 00:06:29,942
+First, fast pure-Java unit tests verify dozens of mathematical edge cases in under two seconds.
+
+85
+00:06:29,982 --> 00:06:37,015
+Second, VS Code's built-in Integrated Browser Control lets Copilot open your running calculator, visually inspect
+
+86
+00:06:37,055 --> 00:06:41,258
+the LCD and solar panel, and click buttons live.
+
+87
+00:06:41,298 --> 00:06:47,860
+Third, committed Playwright end-to-end tests lock in repeatable UI and calculation accuracy checks forever.
+
+88
+00:06:47,900 --> 00:06:52,449
+In Lab 3, work through all three verification stages in order.
+
+89
+00:06:52,489 --> 00:06:58,706
+First, prompt Agent mode to expand and run your pure-Java unit tests in slash app
+
+90
+00:06:58,746 --> 00:06:59,540
+slash test.
+
+91
+00:06:59,580 --> 00:07:05,797
+Second, have Copilot start your headless server and use Integrated Browser Control to click through
+
+92
+00:07:05,837 --> 00:07:08,717
+scientific expressions and solar panel brownout live.
+
+93
+00:07:08,757 --> 00:07:14,974
+Third, prompt Copilot to create and run a repeatable Playwright test suite in slash app
+
+94
+00:07:15,014 --> 00:07:17,060
+slash ui-tests using web-first assertions.
+
+95
+00:07:17,100 --> 00:07:23,119
+In our Lab 3 recap, notice how each testing layer caught different classes of bugs.
+
+96
+00:07:23,159 --> 00:07:29,178
+Java unit tests validated exact math and error recovery instantly, Browser Control gave us live
+
+97
+00:07:29,218 --> 00:07:35,236
+visual inspection right inside VS Code, and Playwright web-first assertions gave us a rock-solid, repeatable
+
+98
+00:07:35,276 --> 00:07:37,660
+browser suite with zero flaky sleeps.
+
+99
+00:07:37,700 --> 00:07:42,156
+Congratulations on building and verifying your zero-dependency vintage solar scientific calculator!
+
+100
+00:07:42,196 --> 00:07:46,244
+Remember to stop any running local servers with Control C.
+
+101
+00:07:46,284 --> 00:07:52,375
+When you open your own repositories on Monday, bring three habits with you: configure the
+
+102
+00:07:52,415 --> 00:07:58,506
+Copilot harness, Agent mode, and Copilot Fusion intentionally; capture your team's architecture and testing rules
+
+103
+00:07:58,546 --> 00:08:04,638
+in dot github slash copilot dash instructions dot md; and always give Agent mode executable
+
+104
+00:08:04,678 --> 00:08:09,542
+unit and Playwright UI tests so every feature is proven, not guessed.
+
+105
+00:08:09,582 --> 00:08:10,360
+Thank you!

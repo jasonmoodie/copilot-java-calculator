@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- AI Generated -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAR-CALC fx-85S — Vintage Scientific Calculator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-era="ERA_80S">
+  <main class="desk-stage">
+    <section class="calculator-shell" aria-label="Vintage Solar Scientific Calculator" data-testid="calculator-shell">
+      <div class="screw screw-tl" aria-hidden="true"></div>
+      <div class="screw screw-tr" aria-hidden="true"></div>
+
+      <!-- Brushed metal faceplate: Brand + Photovoltaic Solar Cell + Recessed LCD -->
+      <div class="faceplate">
+        <header class="brand-solar-bar">
+          <div class="brand-block">
+            <div class="brand-maker">CASI-SOLAR</div>
+            <div class="brand-model">fx-85S <span class="brand-sub">SCIENTIFIC</span></div>
+            <div class="brand-tagline">ELECTRONIC CALCULATOR • TWO WAY POWER</div>
+          </div>
+
+          <div class="solar-assembly" data-testid="solar-assembly">
+            <div class="solar-housing" id="solar-panel" data-testid="solar-panel" title="Amorphous silicon 4-cell photovoltaic panel">
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+              <div class="solar-cell"></div>
+              <div class="solar-thumb-shadow" id="solar-thumb-shadow" aria-hidden="true"></div>
+              <div class="solar-glare" aria-hidden="true"></div>
+            </div>
+            <div class="solar-caption-row">
+              <span class="solar-label">☀ SOLAR CELL</span>
+              <span class="solar-lux-readout" id="solar-lux-readout" data-testid="solar-lux">88% LUX</span>
+            </div>
+            <div class="solar-controls">
+              <input
+                type="range"
+                id="solar-slider"
+                data-testid="solar-slider"
+                min="0"
+                max="100"
+                value="88"
+                aria-label="Ambient light on solar panel"
+              />
+              <button type="button" class="mini-pill" id="btn-cover-solar" data-testid="btn-cover-solar" title="Hold or toggle thumb over solar cell">
+                Thumb Cover
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Recessed Vintage Reflective LCD Screen -->
+        <div class="lcd-bezel">
+          <div class="lcd-glass" id="lcd-glass" data-testid="lcd-glass">
+            <div class="lcd-annunciators" data-testid="lcd-indicators">
+              <span class="ind" id="ind-2nd" data-testid="ind-2nd">2nd</span>
+              <span class="ind active" id="ind-angle" data-testid="ind-angle">DEG</span>
+              <span class="ind" id="ind-mem" data-testid="ind-mem">M</span>
+              <span class="ind" id="ind-sci" data-testid="ind-sci">SCI</span>
+              <span class="ind ind-err" id="ind-err" data-testid="ind-err">ERR</span>
+              <span class="ind active" id="ind-solar" data-testid="ind-solar">SOLAR</span>
+            </div>
+
+            <div class="lcd-expression" id="lcd-expression" data-testid="lcd-expression" aria-live="polite"></div>
+
+            <div class="lcd-main-row">
+              <div class="lcd-ghost" aria-hidden="true">888888888888</div>
+              <output class="lcd-digits" id="lcd-display" data-testid="lcd-display" aria-live="polite">0</output>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hardware switches: Era selector, Piezo Beep, Paper Tape -->
+        <div class="chassis-switches" role="toolbar" aria-label="Calculator hardware controls">
+          <div class="era-selector" role="group" aria-label="Calculator Era">
+            <span class="switch-caption">ERA</span>
+            <button type="button" class="era-btn" data-era-choice="70S" data-testid="era-70s">70s LED</button>
+            <button type="button" class="era-btn active" data-era-choice="80S" data-testid="era-80s">80s LCD</button>
+            <button type="button" class="era-btn" data-era-choice="90S" data-testid="era-90s">90s VPAM</button>
+          </div>
+          <div class="utility-toggles">
+            <button type="button" class="era-btn" id="btn-sound" data-testid="btn-sound" aria-pressed="false">BEEP OFF</button>
+            <button type="button" class="era-btn" id="btn-tape" data-testid="btn-tape" aria-expanded="false">TAPE (0)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upper Scientific & Memory Deck (6 columns x 4 rows) -->
+      <section class="sci-keypad" aria-label="Scientific functions">
+        <div class="key-slot">
+          <span class="shift-legend">SHIFT</span>
+          <button type="button" class="calc-key key-shift" data-key="2ND" data-testid="key-2nd">2nd</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">DEG/RAD</span>
+          <button type="button" class="calc-key key-func" data-key="DRG" data-testid="key-drg">DRG</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">SCI</span>
+          <button type="button" class="calc-key key-func" data-key="SCI" data-testid="key-sci">F↔E</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">&nbsp;</span>
+          <button type="button" class="calc-key key-func" data-key="(" data-testid="key-open-paren">(</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">&nbsp;</span>
+          <button type="button" class="calc-key key-func" data-key=")" data-testid="key-close-paren">)</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">e</span>
+          <button type="button" class="calc-key key-func" data-key="PI" data-testid="key-pi">π</button>
+        </div>
+
+        <div class="key-slot">
+          <span class="shift-legend">sin⁻¹</span>
+          <button type="button" class="calc-key key-func" data-key="SIN" data-testid="key-sin">sin</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">cos⁻¹</span>
+          <button type="button" class="calc-key key-func" data-key="COS" data-testid="key-cos">cos</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">tan⁻¹</span>
+          <button type="button" class="calc-key key-func" data-key="TAN" data-testid="key-tan">tan</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">eˣ</span>
+          <button type="button" class="calc-key key-func" data-key="LN" data-testid="key-ln">ln</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">10ˣ</span>
+          <button type="button" class="calc-key key-func" data-key="LOG" data-testid="key-log">log</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">ʸ√x</span>
+          <button type="button" class="calc-key key-func" data-key="POW" data-testid="key-pow">xʸ</button>
+        </div>
+
+        <div class="key-slot">
+          <span class="shift-legend">∛x</span>
+          <button type="button" class="calc-key key-func" data-key="SQRT" data-testid="key-sqrt">√x</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">x³</span>
+          <button type="button" class="calc-key key-func" data-key="SQ" data-testid="key-sq">x²</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">n!</span>
+          <button type="button" class="calc-key key-func" data-key="INV" data-testid="key-inv">1/x</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">&nbsp;</span>
+          <button type="button" class="calc-key key-func" data-key="%" data-testid="key-percent">%</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">&nbsp;</span>
+          <button type="button" class="calc-key key-func" data-key="+/-" data-testid="key-negate">±</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">10ⁿ</span>
+          <button type="button" class="calc-key key-func" data-key="EXP" data-testid="key-exp">EXP</button>
+        </div>
+
+        <div class="key-slot">
+          <span class="shift-legend">MEM CLR</span>
+          <button type="button" class="calc-key key-mem" data-key="MC" data-testid="key-mc">MC</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">RECALL</span>
+          <button type="button" class="calc-key key-mem" data-key="MR" data-testid="key-mr">MR</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">MEM +</span>
+          <button type="button" class="calc-key key-mem" data-key="M+" data-testid="key-mplus">M+</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">MEM −</span>
+          <button type="button" class="calc-key key-mem" data-key="M-" data-testid="key-mminus">M−</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">STORE</span>
+          <button type="button" class="calc-key key-mem" data-key="MS" data-testid="key-ms">MS</button>
+        </div>
+        <div class="key-slot">
+          <span class="shift-legend">LAST</span>
+          <button type="button" class="calc-key key-mem" data-key="ANS" data-testid="key-ans">ANS</button>
+        </div>
+      </section>
+
+      <div class="chassis-ridge" aria-hidden="true"></div>
+
+      <!-- Lower Numeric & Arithmetic Deck (5 columns x 4 rows) -->
+      <section class="main-keypad" aria-label="Numeric and arithmetic keys">
+        <button type="button" class="calc-key key-num" data-key="7" data-testid="key-7">7</button>
+        <button type="button" class="calc-key key-num" data-key="8" data-testid="key-8">8</button>
+        <button type="button" class="calc-key key-num" data-key="9" data-testid="key-9">9</button>
+        <button type="button" class="calc-key key-clear" data-key="DEL" data-testid="key-del">DEL</button>
+        <button type="button" class="calc-key key-ac" data-key="AC" data-testid="key-ac">AC</button>
+
+        <button type="button" class="calc-key key-num" data-key="4" data-testid="key-4">4</button>
+        <button type="button" class="calc-key key-num" data-key="5" data-testid="key-5">5</button>
+        <button type="button" class="calc-key key-num" data-key="6" data-testid="key-6">6</button>
+        <button type="button" class="calc-key key-op" data-key="*" data-testid="key-mul">×</button>
+        <button type="button" class="calc-key key-op" data-key="/" data-testid="key-div">÷</button>
+
+        <button type="button" class="calc-key key-num" data-key="1" data-testid="key-1">1</button>
+        <button type="button" class="calc-key key-num" data-key="2" data-testid="key-2">2</button>
+        <button type="button" class="calc-key key-num" data-key="3" data-testid="key-3">3</button>
+        <button type="button" class="calc-key key-op" data-key="+" data-testid="key-add">+</button>
+        <button type="button" class="calc-key key-op" data-key="-" data-testid="key-sub">−</button>
+
+        <button type="button" class="calc-key key-num" data-key="0" data-testid="key-0">0</button>
+        <button type="button" class="calc-key key-num" data-key="." data-testid="key-dot">.</button>
+        <button type="button" class="calc-key key-clear-entry" data-key="C" data-testid="key-c">C</button>
+        <button type="button" class="calc-key key-equals" data-key="=" data-testid="key-equals">=</button>
+      </section>
+
+      <div class="screw screw-bl" aria-hidden="true"></div>
+      <div class="screw screw-br" aria-hidden="true"></div>
+    </section>
+
+    <!-- Collapsible Vintage Thermal Paper History Tape -->
+    <aside class="paper-tape" id="paper-tape" data-testid="history-tape" hidden>
+      <div class="tape-header">
+        <span>THERMAL ROLL LOG</span>
+        <span class="tape-hint">Click any result to insert</span>
+      </div>
+      <ul class="tape-list" id="tape-list" data-testid="tape-list">
+        <li class="tape-empty">No calculations recorded yet.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

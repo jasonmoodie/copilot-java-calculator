@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:03,750
+Welcome to the Student Companion Guide for GitHub Copilot Fundamentals.
+
+2
+00:00:03,790 --> 00:00:09,435
+This short walkthrough covers your preflight setup, how to configure your Visual Studio Code Chat
+
+3
+00:00:09,475 --> 00:00:15,120
+controls, what you will build and verify in Labs 1, 2, and 3, and how
+
+4
+00:00:15,160 --> 00:00:18,910
+to recover or catch up if you ever get stuck.
+
+5
+00:00:18,950 --> 00:00:25,963
+First, check our core prerequisite: ensure Java JDK 21 or newer is installed by running
+
+6
+00:00:26,003 --> 00:00:30,664
+java dash version and javac dash version in your terminal.
+
+7
+00:00:30,704 --> 00:00:36,306
+If Java is missing, install Microsoft OpenJDK 21 and reopen your terminal.
+
+8
+00:00:36,346 --> 00:00:43,359
+Then accept Workspace Trust in Visual Studio Code and run the sampleapp test script to
+
+9
+00:00:43,399 --> 00:00:45,710
+confirm all ten tests pass.
+
+10
+00:00:45,750 --> 00:00:53,514
+Every time you click the plus icon for a New Chat, verify four settings: Session
+
+11
+00:00:53,554 --> 00:01:01,317
+Target set to Copilot, Built-in Agent set to Agent, Model Picker set to Copilot Fusion—or
+
+12
+00:01:01,357 --> 00:01:07,560
+Auto if your organization restricts Fusion models—and Permissions set to Manual permissions.
+
+13
+00:01:07,600 --> 00:01:15,038
+In Lab 1, compare Ask mode and Agent mode, then create dot github slash copilot
+
+14
+00:01:15,078 --> 00:01:22,517
+dash instructions dot md with your five project rules: build in slash app, use zero
+
+15
+00:01:22,557 --> 00:01:29,995
+external dependencies, always create and run unit tests, tag all AI-generated code as AI Generated
+
+16
+00:01:30,035 --> 00:01:35,977
+in code comments, and include extra retro calculator controls with data-testid selectors.
+
+17
+00:01:36,017 --> 00:01:41,960
+Confirm your checkpoint by checking the References dropdown in a new chat.
+
+18
+00:01:42,000 --> 00:01:48,658
+In Lab 2, send the starting prompt to build your vintage solar scientific calculator in
+
+19
+00:01:48,698 --> 00:01:49,551
+slash app.
+
+20
+00:01:49,591 --> 00:01:56,250
+Approve compilation and test runs as Agent mode iterates, then send a follow-up prompt to
+
+21
+00:01:56,290 --> 00:02:02,055
+add custom controls like the Era Switcher, piezo beep, and thermal history tape.
+
+22
+00:02:02,095 --> 00:02:07,860
+Open localhost port 8080 to test scientific math and cover the solar panel!
+
+23
+00:02:07,900 --> 00:02:14,914
+In Lab 3, validate your calculator in three layers: first, expand and run pure-Java unit
+
+24
+00:02:14,954 --> 00:02:21,967
+tests; second, let Copilot drive your live UI inside VS Code's Integrated Browser; and third,
+
+25
+00:02:22,007 --> 00:02:27,610
+build and run repeatable Playwright end-to-end tests in slash app slash ui-tests.
+
+26
+00:02:27,650 --> 00:02:34,563
+Remember that Manual permissions writes file edits directly so builds can run, so always inspect
+
+27
+00:02:34,603 --> 00:02:36,417
+diffs before clicking Keep.
+
+28
+00:02:36,457 --> 00:02:43,370
+If an edit goes sideways, click Restore Checkpoint on your earlier prompt—or use the catch-up
+
+29
+00:02:43,410 --> 00:02:49,860
+script with dash Stage lab1, lab2, or lab3 to jump cleanly to any checkpoint.
+
+30
+00:02:49,900 --> 00:02:55,649
+If your instructions file doesn't appear in References, double-check that it sits inside dot github
+
+31
+00:02:55,689 --> 00:02:59,123
+at the repository root and open a fresh chat.
+
+32
+00:02:59,163 --> 00:03:04,913
+If Copilot prints code blocks instead of creating files, switch from Ask to Agent mode.
+
+33
+00:03:04,953 --> 00:03:10,702
+And if port 8080 is busy, stop the earlier server with Control C or pass
+
+34
+00:03:10,742 --> 00:03:11,860
+a new port.
+
+35
+00:03:11,900 --> 00:03:13,671
+You're ready to build!
+
+36
+00:03:13,711 --> 00:03:20,461
+Set your harness and Fusion model intentionally, let copilot-instructions dot md carry your engineering rules,
+
+37
+00:03:20,501 --> 00:03:26,346
+and let unit tests plus Playwright UI tests prove every single feature works.
+
+38
+00:03:26,386 --> 00:03:28,610
+Have fun in the labs!

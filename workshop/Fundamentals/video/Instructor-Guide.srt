@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:00,839
+Welcome instructors.
+
+2
+00:00:00,879 --> 00:00:06,993
+This facilitation guide prepares you to deliver the three-hour GitHub Copilot Fundamentals workshop smoothly.
+
+3
+00:00:07,033 --> 00:00:13,586
+We will cover pre-session checks, live demo cues during the opening forty-five-minute presentation, common beginner
+
+4
+00:00:13,626 --> 00:00:18,860
+pitfalls in Labs 1 through 3, time-management cuts, and recap answer keys.
+
+5
+00:00:18,900 --> 00:00:25,875
+Fifteen minutes before class, run validate-customizations and sampleapp's test script, then launch sampleapp on port
+
+6
+00:00:25,915 --> 00:00:31,954
+8090 so students walk in seeing the finished eighties solar calculator on screen.
+
+7
+00:00:31,994 --> 00:00:38,969
+Make sure learner workspaces start without dot github slash copilot-instructions dot md or slash app
+
+8
+00:00:39,009 --> 00:00:42,710
+so Lab 1 and Lab 2 are authentic.
+
+9
+00:00:42,750 --> 00:00:48,583
+Stick closely to the presentation-first schedule: five minutes for welcome, forty-five uninterrupted minutes for concepts
+
+10
+00:00:48,623 --> 00:00:54,455
+and live demos, twenty-five minutes for Lab 1, forty-five for Lab 2, a ten-minute break
+
+11
+00:00:54,495 --> 00:01:00,328
+where you quietly sync anyone who fell behind using catch-up Stage lab2, forty-five minutes for
+
+12
+00:01:00,368 --> 00:01:03,460
+Lab 3, and five minutes to wrap up.
+
+13
+00:01:03,500 --> 00:01:06,804
+During your opening presentation, nail three live demos.
+
+14
+00:01:06,844 --> 00:01:11,403
+First, contrast Ask mode with Agent mode under the Copilot harness.
+
+15
+00:01:11,443 --> 00:01:17,673
+Second, hover the model badge beneath a response so learners actually see Copilot Fusion routing,
+
+16
+00:01:17,713 --> 00:01:21,853
+and proactively mention Auto for attendees under strict org policies.
+
+17
+00:01:21,893 --> 00:01:28,124
+Third, demonstrate Restore Checkpoint live so no beginner panics when Agent mode edits eight files
+
+18
+00:01:28,164 --> 00:01:28,960
+at once.
+
+19
+00:01:29,000 --> 00:01:34,657
+While circulating during Lab 1, check two things first: did the student place copilot-instructions dot
+
+20
+00:01:34,697 --> 00:01:40,355
+md inside the dot github folder, and did they click plus for a New Chat?
+
+21
+00:01:40,395 --> 00:01:46,052
+In Lab 2, watch for students accidentally left in Ask mode, port 8080 collisions from
+
+22
+00:01:46,092 --> 00:01:50,610
+earlier runs, or custom Java test runners missing System dot exit zero.
+
+23
+00:01:50,650 --> 00:01:57,675
+In Lab 3, coach students to respect the Testing Pyramid: run pure-Java unit tests first,
+
+24
+00:01:57,715 --> 00:02:01,443
+interactive Browser Control second, and Playwright specs third.
+
+25
+00:02:01,483 --> 00:02:08,508
+Ensure Playwright lives inside slash app slash ui-tests so the Java application itself stays completely
+
+26
+00:02:08,548 --> 00:02:14,160
+free of external dependencies, and steer students toward Playwright's auto-retrying expect assertions.
+
+27
+00:02:14,200 --> 00:02:20,467
+Use the non-destructive catch-up script during transitions so no learner gets left behind—especially during the
+
+28
+00:02:20,507 --> 00:02:22,569
+ten-minute break before Lab 3.
+
+29
+00:02:22,609 --> 00:02:28,876
+If the cohort runs fifteen minutes behind schedule, keep Java unit tests and Integrated Browser
+
+30
+00:02:28,916 --> 00:02:32,660
+Control hands-on, and demo the committed Playwright suite together.
+
+31
+00:02:32,700 --> 00:02:39,059
+Never skip the five-minute recaps at the end of each lab—that is where mechanics turn
+
+32
+00:02:39,099 --> 00:02:40,765
+into durable engineering judgment.
+
+33
+00:02:40,805 --> 00:02:47,164
+Anchor Lab 1 on harness and instruction governance, Lab 2 on modular zero-dependency architecture and
+
+34
+00:02:47,204 --> 00:02:52,710
+checkpoint safety, and Lab 3 on combining unit tests, Browser Control, and Playwright.
+
+35
+00:02:52,750 --> 00:02:58,582
+To wrap up, remind everyone to stop any background Java servers, share the Student Guide
+
+36
+00:02:58,622 --> 00:03:04,454
+deck and video explainers for post-class review, and double-check git status before any commits so
+
+37
+00:03:04,494 --> 00:03:07,194
+ignored files and practice folders stay clean.
+
+38
+00:03:07,234 --> 00:03:08,760
+Have a fantastic session!

@@ -1,0 +1,591 @@
+/* AI Generated */
+:root {
+  --desk-bg-1: #1e2229;
+  --desk-bg-2: #12151a;
+  --shell-top: #32363e;
+  --shell-bot: #1f2228;
+  --shell-border: #494f5a;
+  --faceplate-1: #d4d8df;
+  --faceplate-2: #a7aeb9;
+  --lcd-bg-1: #a7b88c;
+  --lcd-bg-2: #8fa372;
+  --lcd-ink: #172112;
+  --lcd-ghost: rgba(23, 33, 18, 0.09);
+  --brand-accent: #a62c1e;
+  --shift-gold: #eab955;
+}
+
+body[data-era="ERA_70S"] {
+  --shell-top: #2b2623;
+  --shell-bot: #181513;
+  --faceplate-1: #dfd4c3;
+  --faceplate-2: #b9aa94;
+  --lcd-bg-1: #2a070a;
+  --lcd-bg-2: #160305;
+  --lcd-ink: #ff3b30;
+  --lcd-ghost: rgba(255, 59, 48, 0.12);
+  --brand-accent: #c94420;
+}
+
+body[data-era="ERA_90S"] {
+  --shell-top: #384654;
+  --shell-bot: #242e38;
+  --faceplate-1: #9fb0bf;
+  --faceplate-2: #7e90a0;
+  --lcd-bg-1: #a8c4be;
+  --lcd-bg-2: #8daea7;
+  --lcd-ink: #10252e;
+  --lcd-ghost: rgba(16, 37, 46, 0.08);
+  --brand-accent: #1d5d7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 244, 214, 0.08), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(92, 134, 188, 0.09), transparent 50%),
+    linear-gradient(160deg, var(--desk-bg-1), var(--desk-bg-2));
+  color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.desk-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 860px;
+}
+
+.calculator-shell {
+  position: relative;
+  width: 432px;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--shell-top) 0%, var(--shell-bot) 100%);
+  border: 2px solid var(--shell-border);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.68),
+    0 6px 0 #111317,
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #777e8a, #2a2d34);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  right: 1px;
+  height: 1px;
+  background: rgba(15, 17, 20, 0.8);
+  transform: rotate(-28deg);
+}
+.screw-tl { top: 9px; left: 10px; }
+.screw-tr { top: 9px; right: 10px; }
+.screw-bl { bottom: 9px; left: 10px; }
+.screw-br { bottom: 9px; right: 10px; }
+
+/* Brushed aluminum upper faceplate */
+.faceplate {
+  border-radius: 14px;
+  padding: 14px 14px 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, var(--faceplate-1) 0%, var(--faceplate-2) 100%);
+  border: 1px solid rgba(30, 34, 40, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.brand-solar-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+
+.brand-block {
+  color: #1c2026;
+}
+
+.brand-maker {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  line-height: 1.05;
+}
+
+.brand-model {
+  margin-top: 3px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--brand-accent);
+}
+
+.brand-sub {
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #28303b;
+}
+
+.brand-tagline {
+  margin-top: 4px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #3d434d;
+}
+
+/* Authentic 4-cell Photovoltaic Solar Strip */
+.solar-assembly {
+  width: 178px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.solar-housing {
+  position: relative;
+  height: 40px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #171312;
+  border: 2px solid #45413e;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  overflow: hidden;
+}
+
+.solar-cell {
+  position: relative;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #5c3326 0%, #3d2019 52%, #4c291f 100%);
+  border: 1px solid rgba(205, 165, 130, 0.22);
+}
+
+.solar-cell::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 1px;
+  background: rgba(220, 205, 185, 0.32);
+}
+
+.solar-thumb-shadow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12%;
+  background: linear-gradient(90deg, rgba(15, 10, 8, 0.35), rgba(8, 6, 6, 0.88));
+  pointer-events: none;
+  transition: width 120ms ease;
+}
+
+.solar-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 42%);
+  pointer-events: none;
+}
+
+.solar-caption-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #2c313a;
+}
+
+.solar-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#solar-slider {
+  flex: 1;
+  height: 12px;
+  accent-color: #7c3f2c;
+  cursor: pointer;
+}
+
+.mini-pill {
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #49505c;
+  background: #2f343d;
+  color: #f1f5f9;
+  cursor: pointer;
+}
+.mini-pill.covered {
+  background: #9f2f1e;
+  border-color: #6b1d12;
+}
+
+/* Recessed LCD Display */
+.lcd-bezel {
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #202328, #32373f);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.lcd-glass {
+  position: relative;
+  border-radius: 6px;
+  padding: 7px 12px 9px;
+  background: linear-gradient(180deg, var(--lcd-bg-1) 0%, var(--lcd-bg-2) 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.34),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+  color: var(--lcd-ink);
+  transition: filter 140ms ease;
+}
+
+.lcd-annunciators {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.ind {
+  opacity: 0.14;
+  transition: opacity 90ms ease;
+}
+
+.ind.active {
+  opacity: 0.95;
+}
+
+.ind-err.active {
+  opacity: 1;
+}
+
+.lcd-expression {
+  min-height: 18px;
+  text-align: right;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-main-row {
+  position: relative;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lcd-ghost,
+.lcd-digits {
+  font-family: "Consolas", "Lucida Console", "Courier New", monospace;
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.lcd-ghost {
+  position: absolute;
+  right: 0;
+  color: var(--lcd-ghost);
+  pointer-events: none;
+}
+
+.lcd-digits {
+  position: relative;
+  z-index: 1;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.14);
+  transition: opacity 120ms ease;
+}
+
+body[data-era="ERA_70S"] .lcd-digits {
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.65);
+}
+
+/* Chassis mini switches */
+.chassis-switches {
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.era-selector,
+.utility-toggles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.switch-caption {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #2b3038;
+  margin-right: 2px;
+}
+
+.era-btn {
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(30, 34, 42, 0.55);
+  background: rgba(42, 47, 55, 0.85);
+  color: #d9dee7;
+  cursor: pointer;
+}
+
+.era-btn.active {
+  background: var(--brand-accent);
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Scientific Upper Key Grid */
+.sci-keypad {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px 6px;
+}
+
+.key-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.shift-legend {
+  font-size: 0.56rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--shift-gold);
+  line-height: 1.1;
+  margin-bottom: 1px;
+  letter-spacing: 0.02em;
+}
+
+.chassis-ridge {
+  margin: 9px 0 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #131519, #434954);
+}
+
+/* Lower Numeric & Operator Key Grid */
+.main-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px 7px;
+}
+
+.calc-key {
+  appearance: none;
+  border: 1px solid #14161a;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 800;
+  color: #f5f3eb;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 4px 0 #121418,
+    0 5px 7px rgba(0, 0, 0, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  transition: transform 55ms ease, box-shadow 55ms ease, filter 80ms ease;
+}
+
+.calc-key:hover {
+  filter: brightness(1.07);
+}
+
+.calc-key:active,
+.calc-key.pressed {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #121418,
+    0 2px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.calc-key:focus-visible {
+  outline: 2px solid var(--shift-gold);
+  outline-offset: 2px;
+}
+
+.sci-keypad .calc-key {
+  height: 30px;
+  font-size: 0.76rem;
+  background: linear-gradient(180deg, #3c4049 0%, #262930 100%);
+}
+
+.sci-keypad .key-mem {
+  background: linear-gradient(180deg, #323944 0%, #20252d 100%);
+  color: #cbd5e1;
+  font-size: 0.71rem;
+}
+
+.sci-keypad .key-shift {
+  background: linear-gradient(180deg, #d79e34 0%, #a57319 100%);
+  color: #1c1608;
+}
+
+.main-keypad .calc-key {
+  height: 39px;
+  font-size: 1.02rem;
+}
+
+.key-num {
+  background: linear-gradient(180deg, #545963 0%, #393d45 100%);
+}
+
+.key-op {
+  background: linear-gradient(180deg, #68707d 0%, #474d57 100%);
+  font-size: 1.2rem;
+}
+
+.key-clear,
+.key-clear-entry,
+.key-ac {
+  background: linear-gradient(180deg, #c95133 0%, #96341c 100%);
+  color: #fff8f5;
+}
+
+.key-equals {
+  grid-column: span 2;
+  background: linear-gradient(180deg, #3875a8 0%, #24527a 100%);
+  font-size: 1.28rem;
+}
+
+/* Collapsible Thermal Paper Tape */
+.paper-tape {
+  width: 270px;
+  max-height: 620px;
+  background: linear-gradient(180deg, #f6f1e3 0%, #ebe3ce 100%);
+  color: #27241d;
+  border-radius: 6px;
+  border: 1px solid #bfb59d;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  padding: 14px;
+  font-family: "Consolas", "Courier New", monospace;
+  overflow-y: auto;
+}
+
+.tape-header {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px dashed #8c826d;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.tape-hint {
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: #655d4d;
+}
+
+.tape-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tape-item {
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+.tape-item:hover {
+  background: rgba(166, 44, 30, 0.12);
+}
+
+.tape-expr {
+  font-size: 0.72rem;
+  color: #575043;
+}
+
+.tape-res {
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: right;
+  color: #181612;
+}
+
+.tape-empty {
+  font-size: 0.75rem;
+  color: #6f6758;
+  font-style: italic;
+}
+
+@media (max-width: 780px) {
+  .desk-stage {
+    flex-direction: column;
+    align-items: center;
+  }
+  .calculator-shell {
+    width: min(100%, 440px);
+  }
+  .paper-tape {
+    width: min(100%, 440px);
+  }
+}
